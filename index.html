@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أدم سامب | صفحة الأنمي</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #1a1f2d;
+            --secondary: #2a324b;
+            --accent: #00a8ff;
+            --text: #ffffff;
+            --dark: #0d1117;
+            --zoro-green: #00cc8f;
+            --zoro-red: #ff4757;
+            --zoro-dark: #2d3436;
+        }
+        
+        body {
+            background: linear-gradient(rgba(13, 17, 23, 0.85), rgba(13, 17, 23, 0.9)), 
+                        url('https://images.unsplash.com/photo-1592155931584-901ac15763e3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+            animation: backgroundMove 20s infinite alternate;
+        }
+        
+        @keyframes backgroundMove {
+            0% {
+                background-position: center top;
+            }
+            100% {
+                background-position: center bottom;
+            }
+        }
+        
+        /* تأثيرات الأنمي المتحركة */
+        .anime-effect {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .effect-1, .effect-2, .effect-3 {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.1;
+            filter: blur(40px);
+            animation: floatEffect 15s infinite ease-in-out;
+        }
+        
+        .effect-1 {
+            width: 500px;
+            height: 500px;
+            background: var(--zoro-green);
+            top: -200px;
+            right: -200px;
+            animation-delay: 0s;
+        }
+        
+        .effect-2 {
+            width: 400px;
+            height: 400px;
+            background: var(--zoro-red);
+            bottom: -150px;
+            left: -150px;
+            animation-delay: 5s;
+        }
+        
+        .effect-3 {
+            width: 600px;
+            height: 600px;
+            background: var(--accent);
+            top: 50%;
+            left: 40%;
+            animation-delay: 10s;
+        }
+        
+        @keyframes floatEffect {
+            0%, 100% {
+                transform: translateY(0) scale(1);
+                opacity: 0.1;
+            }
+            50% {
+                transform: translateY(-20px) scale(1.05);
+                opacity: 0.15;
+            }
+        }
+        
+        /* شخصيات أنمي عائمة */
+        .floating-character {
+            position: absolute;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.2;
+            animation: floatCharacter 25s infinite linear;
+        }
+        
+        .character-1 {
+            top: 10%;
+            left: 5%;
+            font-size: 100px;
+            color: var(--zoro-green);
+            animation-delay: 0s;
+        }
+        
+        .character-2 {
+            top: 70%;
+            right: 5%;
+            font-size: 120px;
+            color: var(--zoro-red);
+            animation-delay: 7s;
+        }
+        
+        .character-3 {
+            top: 40%;
+            left: 15%;
+            font-size: 80px;
+            color: var(--accent);
+            animation-delay: 14s;
+        }
+        
+        @keyframes floatCharacter {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+            50% {
+                transform: translateY(0) rotate(0deg);
+            }
+            75% {
+                transform: translateY(20px) rotate(-5deg);
+            }
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+        }
+        
+        /* أوراق متساقطة */
+        .leaf {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: transparent;
+            opacity: 0.7;
+            top: -50px;
+            animation: fall linear infinite;
+            z-index: -1;
+        }
+        
+        .leaf::before {
+            content: "❦";
+            font-size: 30px;
+            color: var(--zoro-green);
+        }
+        
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: rgba(26, 31, 45, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--zoro-green), var(--zoro-red), var(--accent));
+            animation: borderFlow 3s infinite linear;
+        }
+        
+        @keyframes borderFlow {
+            0% {
+                background-position: 0% 50%;
+            }
+            100% {
+                background-position: 200% 50%;
+            }
+        }
+        
+        .container:hover {
+            transform: translateY(-5px);
+        }
+        
+        .profile {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--zoro-green);
+            box-shadow: 0 5px 20px rgba(0, 204, 143, 0.4);
+            margin-bottom: 15px;
+            transition: transform 0.3s ease;
+            background: linear-gradient(45deg, #1a1f2d, #2a324b);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--zoro-green);
+            font-size: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .profile-img::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(0, 204, 143, 0.2), transparent);
+            animation: shine 3s infinite;
+        }
+        
+        @keyframes shine {
+            0% {
+                left: -100%;
+            }
+            100% {
+                left: 100%;
+            }
+        }
+        
+        .profile-img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 25px rgba(0, 204, 143, 0.6);
+        }
+        
+        .profile h1 {
+            font-size: 32px;
+            margin-bottom: 5px;
+            font-weight: 700;
+            color: var(--zoro-green);
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+            animation: textGlow 2s infinite alternate;
+        }
+        
+        @keyframes textGlow {
+            0% {
+                text-shadow: 0 0 5px rgba(0, 204, 143, 0.5);
+            }
+            100% {
+                text-shadow: 0 0 15px rgba(0, 204, 143, 0.8), 0 0 25px rgba(0, 204, 143, 0.6);
+            }
+        }
+        
+        .profile p {
+            font-size: 18px;
+            opacity: 0.9;
+            color: var(--text);
+        }
+        
+        .badges {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .badge {
+            background: rgba(0, 168, 255, 0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            border: 1px solid rgba(0, 168, 255, 0.3);
+            animation: badgePulse 2s infinite alternate;
+        }
+        
+        @keyframes badgePulse {
+            0% {
+                transform: scale(1);
+            }
+            100% {
+                transform: scale(1.05);
+            }
+        }
+        
+        .badge.ninja {
+            background: rgba(0, 204, 143, 0.2);
+            border: 1px solid rgba(0, 204, 143, 0.3);
+        }
+        
+        .badge.anime {
+            background: rgba(255, 71, 87, 0.2);
+            border: 1px solid rgba(255, 71, 87, 0.3);
+        }
+        
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .link {
+            background: rgba(42, 50, 75, 0.7);
+            padding: 16px 20px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            animation: linkEntrance 0.5s ease-out;
+            animation-fill-mode: backwards;
+        }
+        
+        @keyframes linkEntrance {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .link:nth-child(1) { animation-delay: 0.1s; }
+        .link:nth-child(2) { animation-delay: 0.2s; }
+        .link:nth-child(3) { animation-delay: 0.3s; }
+        .link:nth-child(4) { animation-delay: 0.4s; }
+        .link:nth-child(5) { animation-delay: 0.5s; }
+        .link:nth-child(6) { animation-delay: 0.6s; }
+        
+        .link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: 0.5s;
+        }
+        
+        .link:hover::before {
+            left: 100%;
+        }
+        
+        .link:hover {
+            background: rgba(42, 50, 75, 0.9);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .link.discord {
+            background: rgba(88, 101, 242, 0.2);
+            border: 1px solid rgba(88, 101, 242, 0.4);
+        }
+        
+        .link.discord:hover {
+            background: rgba(88, 101, 242, 0.3);
+        }
+        
+        .link.tiktok {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 0, 128, 0.4);
+        }
+        
+        .link.tiktok:hover {
+            background: rgba(0, 0, 0, 0.3);
+        }
+        
+        .link.youtube {
+            background: rgba(255, 0, 0, 0.2);
+            border: 1px solid rgba(255, 0, 0, 0.4);
+        }
+        
+        .link.youtube:hover {
+            background: rgba(255, 0, 0, 0.3);
+        }
+        
+        .link.instagram {
+            background: linear-gradient(45deg, rgba(131, 58, 180, 0.2), rgba(253, 29, 29, 0.2), rgba(252, 176, 69, 0.2));
+            border: 1px solid rgba(225, 48, 108, 0.4);
+        }
+        
+        .link.samplechat {
+            background: rgba(114, 137, 218, 0.2);
+            border: 1px solid rgba(114, 137, 218, 0.4);
+        }
+        
+        .link.samplechat:hover {
+            background: rgba(114, 137, 218, 0.3);
+        }
+        
+        .link.mail {
+            background: rgba(0, 168, 255, 0.2);
+            border: 1px solid rgba(0, 168, 255, 0.4);
+        }
+        
+        .link.mail:hover {
+            background: rgba(0, 168, 255, 0.3);
+        }
+        
+        .link i {
+            font-size: 24px;
+            margin-left: 15px;
+            width: 30px;
+            text-align: center;
+        }
+        
+        .link.discord i { color: #5865F2; }
+        .link.tiktok i { color: #ff0050; }
+        .link.youtube i { color: #FF0000; }
+        .link.instagram i { color: #E1306C; }
+        .link.samplechat i { color: #7289DA; }
+        .link.mail i { color: #00A8FF; }
+        
+        .link-content {
+            flex: 1;
+        }
+        
+        .link-title {
+            font-weight: 600;
+            font-size: 18px;
+            margin-bottom: 3px;
+        }
+        
+        .link-desc {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+        
+        .link-arrow {
+            opacity: 0;
+            transform: translateX(-10px);
+            transition: all 0.3s ease;
+        }
+        
+        .link:hover .link-arrow {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .audio-player {
+            background: rgba(42, 50, 75, 0.7);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            animation: linkEntrance 0.7s ease-out;
+        }
+        
+        .audio-title {
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            color: var(--zoro-green);
+        }
+        
+        .audio-title i {
+            margin-left: 10px;
+            font-size: 24px;
+        }
+        
+        audio {
+            width: 100%;
+            margin-top: 10px;
+            border-radius: 30px;
+            outline: none;
+        }
+        
+        audio::-webkit-media-controls-panel {
+            background: rgba(26, 31, 45, 0.8);
+        }
+        
+        .social-stats {
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+            margin-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .stat {
+            padding: 0 15px;
+            position: relative;
+            margin: 5px;
+        }
+        
+        .stat-number {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: var(--zoro-green);
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            opacity: 0.7;
+            font-size: 14px;
+            color: var(--text);
+        }
+        
+        .theme-switcher {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--zoro-green);
+        }
+        
+        .theme-switcher:hover {
+            transform: rotate(30deg);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .profile-img {
+                width: 120px;
+                height: 120px;
+                font-size: 40px;
+            }
+            
+            .profile h1 {
+                font-size: 26px;
+            }
+            
+            .link {
+                padding: 14px 16px;
+            }
+            
+            .link-title {
+                font-size: 16px;
+            }
+            
+            .social-stats {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .theme-switcher {
+                top: 10px;
+                left: 10px;
+                width: 35px;
+                height: 35px;
+            }
+            
+            .character-1, .character-2, .character-3 {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- تأثيرات الأنمي في الخلفية -->
+    <div class="anime-effect">
+        <div class="effect-1"></div>
+        <div class="effect-2"></div>
+        <div class="effect-3"></div>
+    </div>
+    
+    <!-- شخصيات أنمي عائمة -->
+    <div class="floating-character character-1">
+        <i class="fas fa-fire"></i>
+    </div>
+    <div class="floating-character character-2">
+        <i class="fas fa-hat-cowboy"></i>
+    </div>
+    <div class="floating-character character-3">
+        <i class="fas fa-dragon"></i>
+    </div>
+    
+    <!-- أوراق متساقطة -->
+    <div id="leaves-container"></div>
+    
+    <div class="theme-switcher" id="theme-switcher">
+        <i class="fas fa-moon"></i>
+    </div>
+    
+    <div class="container">
+        <div class="profile">
+            <div class="profile-img">
+                <i class="fas fa-user-ninja"></i>
+            </div>
+            <h1>أدم سامب</h1>
+            <p>مبرمج | مطور سيرفرات | محتوى إبداعي</p>
+            
+            <div class="badges">
+                <div class="badge ninja"><i class="fas fa-mask"></i> rp</div>
+                <div class="badge anime"><i class="fas fa-fire"></i> مطور للسيرفرات</div>
+                <div class="badge"><i class="fab fa-discord"></i> متاح على ديسكورد</div>
+            </div>
+        </div>
+        
+        <div class="audio-player">
+            <div class="audio-title">
+                <i class="fas fa-quran"></i> استمع 
+            </div>
+            <audio controls>
+                <source src="https://server7.mp3quran.net/shatri/020.mp3" type="audio/mpeg">
+                متصفحك لا يدعم مشغل الصوت.
+            </audio>
+        </div>
+        
+        <div class="links">
+            <a href="https://discord.gg/example" class="link discord" target="_blank">
+                <i class="fab fa-discord"></i>
+                <div class="link-content">
+                    <div class="link-title">ديسكورد</div>
+                    <div class="link-desc">انضم إلى سيرفر الديسكورد الخاص بي</div>
+                </div>
+                <div class="link-arrow"><i class="fas fa-arrow-left"></i></div>
+            </a>
+            
+            <a href="https://tiktok.com/@adam.samp.51" class="link tiktok" target="_blank">
+                <i class="fab fa-tiktok"></i>
+                <div class="link-content">
+                    <div class="link-title">تيك توك</div>
+                    <div class="link-desc">شاهد مقاطعي على تيك توك</div>
+                </div>
+                <div class="link-arrow"><i class="fas fa-arrow-left"></i></div>
+            </a>
+            
+            <a href="https://youtube.com/@username" class="link youtube" target="_blank">
+                <i class="fab fa-youtube"></i>
+                <div class="link-content">
+                    <div class="link-title">يوتيوب</div>
+                    <div class="link-desc">اشترك في قناتي على يوتيوب</div>
+                </div>
+                <div class="link-arrow"><i class="fas fa-arrow-left"></i></div>
+            </a>
+            
+            <a href="https://instagram.com/username" class="link instagram" target="_blank">
+                <i class="fab fa-instagram"></i>
+                <div class="link-content">
+                    <div class="link-title">إنستغرام</div>
+                    <div class="link-desc">تابعني على إنستغرام</div>
+                </div>
+                <div class="link-arrow"><i class="fas fa-arrow-left"></i></div>
+            </a>
+            
+            <a href="https://samplechat.com/username" class="link samplechat" target="_blank">
+                <i class="fas fa-comment-dots"></i>
+                <div class="link-content">
+                    <div class="link-title">Sample Chat</div>
+                    <div class="link-desc">تواصل معي على Sample Chat</div>
+                </div>
+                <div class="link-arrow"><i class="fas fa-arrow-left"></i></div>
+            </a>
+            
+            <a href="gmail : mouadhdz58@gmail.com" class="link mail" target="_blank">
+                <i class="fas fa-envelope"></i>
+                <div class="link-content">
+                    <div class="link-title">البريد الإلكتروني</div>
+                    <div class="link-desc">راسلني عبر البريد الإلكتروني</div>
+                </div>
+                <div class="link-arrow"><i class="fas fa-arrow-left"></i></div>
+            </a>
+        </div>
+        
+        <div class="social-stats">
+            <div class="stat">
+                <div class="stat-number">5.2K</div>
+                <div class="stat-label">متابعين</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">128</div>
+                <div class="stat-label">مقاطع</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">355</div>
+                <div class="stat-label">أعضاء ديسكورد</div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            © 2025 أدم سامب | جميع الحقوق محفوظة |
+        </div>
+    </div>
+
+    <script>
+        // إنشاء أوراق متساقطة
+        function createLeaves() {
+            const leavesContainer = document.getElementById('leaves-container');
+            const leavesCount = 15;
+            
+            for (let i = 0; i < leavesCount; i++) {
+                const leaf = document.createElement('div');
+                leaf.className = 'leaf';
+                
+                // وضع عشوائي
+                leaf.style.left = Math.random() * 100 + '%';
+                
+                // حجم عشوائي
+                const size = Math.random() * 20 + 15;
+                leaf.style.fontSize = size + 'px';
+                
+                // سرعة عشوائية
+                const duration = Math.random() * 10 + 5;
+                leaf.style.animationDuration = duration + 's';
+                
+                // تأخير عشوائي
+                const delay = Math.random() * 5;
+                leaf.style.animationDelay = delay + 's';
+                
+                leavesContainer.appendChild(leaf);
+            }
+        }
+        
+        // تبديل السمة بين الفاتحة والداكنة
+        const themeSwitcher = document.getElementById('theme-switcher');
+        let isDarkMode = false;
+        
+        themeSwitcher.addEventListener('click', function() {
+            isDarkMode = !isDarkMode;
+            
+            if (isDarkMode) {
+                document.body.style.background = 'linear-gradient(rgba(13, 17, 23, 0.85), rgba(13, 17, 23, 0.9)), url("https://images.unsplash.com/photo-1560963689-2bb6dbb1bb90?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1070&q=80")';
+                themeSwitcher.innerHTML = '<i class="fas fa-sun"></i>';
+            } else {
+                document.body.style.background = 'linear-gradient(rgba(13, 17, 23, 0.85), rgba(13, 17, 23, 0.9)), url("https://images.unsplash.com/photo-1592155931584-901ac15763e3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80")';
+                themeSwitcher.innerHTML = '<i class="fas fa-moon"></i>';
+            }
+        });
+        
+        // تفعيل عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            createLeaves();
+            
+            // تأثير كتابة للنص عند التحميل
+            const profileName = document.querySelector('.profile h1');
+            const originalText = profileName.textContent;
+            profileName.textContent = '';
+            
+            let i = 0;
+            const typeWriter = setInterval(function() {
+                if (i < originalText.length) {
+                    profileName.textContent += originalText.charAt(i);
+                    i++;
+                } else {
+                    clearInterval(typeWriter);
+                }
+            }, 100);
+        });
+    </script>
+</body>
+</html>
